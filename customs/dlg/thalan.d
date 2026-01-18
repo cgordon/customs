@@ -3,7 +3,7 @@
  * "RumorTalkThalan" global. This extends the top of state 1 to include transitions for asking
  * Thalantyr to imbue the player's masterwork weapon from Taerom.
  */
-EXTEND_TOP THALAN 1 #1
+EXTEND_BOTTOM THALAN 1
   // If the player has already assuaged Thalantyr's ego, but does not have a weapon from Taerom,
   // Thalantyr will tell them that he doesn't see a weapon worth imbuing, and hints that Taerom
   // could make them one.
@@ -56,7 +56,7 @@ END
  * State 2 is similar to state 1, but does not need to be guarded by the RumorTalkThalan
  * global variable, so this is just a repeat of the above transitions without that guard.
  */
-EXTEND_TOP THALAN 2 #1
+EXTEND_BOTTOM THALAN 2
   IF ~Global("cu#tha_imbue", "GLOBAL", 0)
       !PartyHasItem("CU#2H001")
       !PartyHasItem("CU#AX001")
